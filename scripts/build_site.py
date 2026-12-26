@@ -3,6 +3,7 @@
 Testi e struttura stanno in questo file; le illustrazioni in scripts/art.py, lo stile in assets/css/site.css.
 Se cambia l'indirizzo pubblico basta aggiornare BASE.
 """
+import re
 from html import escape
 from pathlib import Path
 
@@ -32,7 +33,7 @@ def flow(items):
 
 def table(caption, head, rows):
     return ('<div class="scroll"><table><caption>' + caption + '</caption><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in head)
-            + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in rows) + '</tbody></table></div>')
+            + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join('<td>' + re.sub(r'\b[A-Z]+-\d+\b', r'<span class="code">\g<0></span>', c) + '</td>' for c in row) + '</tr>' for row in rows) + '</tbody></table></div>')
 
 
 def code(text):
@@ -309,6 +310,7 @@ def shell(lang, case, title, desc, content):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14427d">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{public(path)}">
@@ -329,16 +331,18 @@ def shell(lang, case, title, desc, content):
 <a class="skip" href="#main">{ui['skip']}</a>
 <header class="site-header dark"><div class="wrap">
 <a class="site-name" href="{home}">Matteo Cucchiaro</a>
-<nav aria-label="{ui['nav']}">
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+<nav id="menu" aria-label="{ui['nav']}">
 <a href="{home}#progetti">{ui['projects']}</a>
 <a href="{home}#approccio">{ui['approach']}</a>
 <a href="{home}#dati">{ui['data']}</a>
 <a href="{home}#competenze">{ui['skills']}</a>
 <a href="{home}#profilo">{ui['about']}</a>
 <a href="{home}#contatti">{ui['contact']}</a>
-<a href="{root}{alternate}" lang="{ui['other_lang']}" hreflang="{ui['other_lang']}">{ui['other']}</a>
 </nav>
+<a class="lang" href="{root}{alternate}" lang="{ui['other_lang']}" hreflang="{ui['other_lang']}">{ui['other']}</a>
 </div></header>
+<script src="{root}assets/js/menu.js"></script>
 {content}
 <footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>{ui['foot']}</span></div></footer>
 </body>

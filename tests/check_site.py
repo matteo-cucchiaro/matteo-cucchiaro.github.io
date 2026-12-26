@@ -51,7 +51,7 @@ for path in GENERATED:
     meta = pages[path].meta
     assert 50 <= len(meta['description']) <= 170, f"Descrizione di {len(meta['description'])} caratteri: {path}"
     assert (ROOT / 'images' / meta['og:image'].rsplit('/', 1)[1]).is_file()
-    assert '<script' not in pages[path].source and '<canvas' not in pages[path].source
+    assert pages[path].source.count('<script') == 1 and 'assets/js/menu.js"></script>' in pages[path].source and '<canvas' not in pages[path].source
 assert len(GENERATED) == 16 and (ROOT / 'sitemap.xml').read_text(encoding='utf-8').count('<loc>') == 16
 
 # Espressione regolare locale con i dati da non pubblicare: il file resta fuori da Git.

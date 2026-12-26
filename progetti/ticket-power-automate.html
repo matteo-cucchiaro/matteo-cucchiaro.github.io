@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14427d">
 <title>Ticket IT automatizzati con Power Automate | Matteo Cucchiaro</title>
 <meta name="description" content="Una richiesta arriva, viene registrata, assegnata e seguita fino alla chiusura senza passaggi manuali via email.">
 <link rel="canonical" href="https://matteo-cucchiaro.github.io/progetti/ticket-power-automate.html">
@@ -23,16 +24,18 @@
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="site-header dark"><div class="wrap">
 <a class="site-name" href="../index.html">Matteo Cucchiaro</a>
-<nav aria-label="Navigazione principale">
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+<nav id="menu" aria-label="Navigazione principale">
 <a href="../index.html#progetti">Progetti AI</a>
 <a href="../index.html#approccio">Approccio</a>
 <a href="../index.html#dati">Dati</a>
 <a href="../index.html#competenze">Competenze</a>
 <a href="../index.html#profilo">Profilo</a>
 <a href="../index.html#contatti">Contatti</a>
-<a href="../en/projects/power-automate-tickets.html" lang="en" hreflang="en">English</a>
 </nav>
+<a class="lang" href="../en/projects/power-automate-tickets.html" lang="en" hreflang="en">English</a>
 </div></header>
+<script src="../assets/js/menu.js"></script>
 <main id="main">
 <div class="case-top dark"><div class="wrap"><div><p class="crumb"><a href="../index.html#progetti">Tutti i progetti</a></p>
 <h1>Ticket IT automatizzati con Power Automate</h1><p class="lead">Un flusso per raccogliere le richieste interne in un solo posto, assegnarle e avvisare le persone giuste.</p><ul class="tools"><li>Power Automate</li><li>SharePoint</li><li>Teams</li></ul></div>
@@ -40,7 +43,7 @@
 <div class="case">
 <p class="note">Progetto dimostrativo: processo generico e dati inventati.</p>
 <h2>Il problema</h2><p>Quando le richieste arrivano per email, telefono e chat, è difficile sapere quante sono, chi le segue e quali sono ferme. Serve un unico registro, aggiornato senza chiedere alle persone di compilare due volte le stesse informazioni.</p>
-<h2>Come funziona</h2><ol class="flow"><li><strong>1. Raccolta</strong><span>Un modulo chiede categoria, priorità e descrizione. I campi obbligatori evitano richieste incomplete.</span></li><li><strong>2. Registrazione</strong><span>Power Automate crea l’elemento nella lista SharePoint con stato “Nuovo” e data di apertura.</span></li><li><strong>3. Assegnazione</strong><span>Una tabella di abbinamento collega ogni categoria a un referente: per cambiarlo non si modifica il flusso.</span></li><li><strong>4. Notifica</strong><span>Teams avvisa il referente. Il richiedente riceve conferma e, alla chiusura, l’esito.</span></li><li><strong>5. Controllo</strong><span>Ogni mattina un flusso pianificato elenca i ticket aperti oltre la soglia prevista.</span></li></ol><div class="scroll"><table><caption>Esempio di registro, dati inventati</caption><thead><tr><th scope="col">Ticket</th><th scope="col">Categoria</th><th scope="col">Priorità</th><th scope="col">Stato</th><th scope="col">Aperto da</th></tr></thead><tbody><tr><td>T-0142</td><td>Gestionale</td><td>Alta</td><td>In lavorazione</td><td>3 ore</td></tr><tr><td>T-0143</td><td>Accessi</td><td>Media</td><td>Nuovo</td><td>1 ora</td></tr><tr><td>T-0139</td><td>Stampanti</td><td>Bassa</td><td>In attesa del richiedente</td><td>2 giorni</td></tr><tr><td>T-0137</td><td>Report</td><td>Media</td><td>Chiuso</td><td>1 giorno</td></tr></tbody></table></div><h2>Scelte tecniche</h2><ul><li><strong>Regole nei dati, non nel flusso.</strong> Categorie, referenti e soglie stanno in liste SharePoint modificabili da chi gestisce il servizio.</li><li><strong>Una sola notifica per evento.</strong> Il flusso confronta lo stato precedente e quello nuovo, così una modifica minore non genera messaggi.</li><li><strong>Errori visibili.</strong> Se un passaggio fallisce, un ramo dedicato avvisa chi mantiene il flusso.</li></ul>
+<h2>Come funziona</h2><ol class="flow"><li><strong>1. Raccolta</strong><span>Un modulo chiede categoria, priorità e descrizione. I campi obbligatori evitano richieste incomplete.</span></li><li><strong>2. Registrazione</strong><span>Power Automate crea l’elemento nella lista SharePoint con stato “Nuovo” e data di apertura.</span></li><li><strong>3. Assegnazione</strong><span>Una tabella di abbinamento collega ogni categoria a un referente: per cambiarlo non si modifica il flusso.</span></li><li><strong>4. Notifica</strong><span>Teams avvisa il referente. Il richiedente riceve conferma e, alla chiusura, l’esito.</span></li><li><strong>5. Controllo</strong><span>Ogni mattina un flusso pianificato elenca i ticket aperti oltre la soglia prevista.</span></li></ol><div class="scroll"><table><caption>Esempio di registro, dati inventati</caption><thead><tr><th scope="col">Ticket</th><th scope="col">Categoria</th><th scope="col">Priorità</th><th scope="col">Stato</th><th scope="col">Aperto da</th></tr></thead><tbody><tr><td><span class="code">T-0142</span></td><td>Gestionale</td><td>Alta</td><td>In lavorazione</td><td>3 ore</td></tr><tr><td><span class="code">T-0143</span></td><td>Accessi</td><td>Media</td><td>Nuovo</td><td>1 ora</td></tr><tr><td><span class="code">T-0139</span></td><td>Stampanti</td><td>Bassa</td><td>In attesa del richiedente</td><td>2 giorni</td></tr><tr><td><span class="code">T-0137</span></td><td>Report</td><td>Media</td><td>Chiuso</td><td>1 giorno</td></tr></tbody></table></div><h2>Scelte tecniche</h2><ul><li><strong>Regole nei dati, non nel flusso.</strong> Categorie, referenti e soglie stanno in liste SharePoint modificabili da chi gestisce il servizio.</li><li><strong>Una sola notifica per evento.</strong> Il flusso confronta lo stato precedente e quello nuovo, così una modifica minore non genera messaggi.</li><li><strong>Errori visibili.</strong> Se un passaggio fallisce, un ramo dedicato avvisa chi mantiene il flusso.</li></ul>
 <h2>Che cosa misurare</h2><p>Tempo di prima risposta, tempo di chiusura e numero di ticket riaperti, per categoria. Sono i dati che permettono di capire se il processo migliora davvero.</p>
 <p class="next">Prossimo progetto: <a href="database-scacchi.html">Database per un torneo di scacchi</a></p>
 </div></main>
