@@ -381,7 +381,7 @@ def home(lang):
 <section class="section" id="dati"><div class="wrap"><h2>{t['data_title']}</h2><p class="section-intro">{t['data_intro']}</p>
 <div class="projects data">
 {''.join(cards[4:])}</div></div></section>
-<section class="section lime" id="competenze"><div class="wrap"><h2>{ui['skills']}</h2><div class="skills">{skills}</div></div></section>
+<section class="section ice" id="competenze"><div class="wrap"><h2>{ui['skills']}</h2><div class="skills">{skills}</div></div></section>
 <section class="section" id="profilo"><div class="wrap"><h2>{ui['about']}</h2><div class="about">{about}</div></div></section>
 <section class="section aqua" id="altri-progetti"><div class="wrap"><h2>{t['others_title']}</h2><ul class="others">{others}</ul></div></section>
 <section class="contact dark" id="contatti"><div class="wrap"><h2>{t['contact_title']}</h2><p class="section-intro">{t['contact']}</p>
