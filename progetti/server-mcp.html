@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collegare l’AI agli applicativi con MCP | Matteo Cucchiaro</title>
 <meta name="description" content="Un connettore che permette a un assistente AI di leggere dati e preparare operazioni, lasciando la conferma a una persona.">
-<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/server-mcp.html">
-<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/server-mcp.html">
-<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/mcp-server.html">
+<link rel="canonical" href="https://matteo-cucchiaro.github.io/progetti/server-mcp.html">
+<link rel="alternate" hreflang="it" href="https://matteo-cucchiaro.github.io/progetti/server-mcp.html">
+<link rel="alternate" hreflang="en" href="https://matteo-cucchiaro.github.io/en/projects/mcp-server.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Collegare l’AI agli applicativi con MCP | Matteo Cucchiaro">
 <meta property="og:description" content="Un connettore che permette a un assistente AI di leggere dati e preparare operazioni, lasciando la conferma a una persona.">
-<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/server-mcp.html">
-<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-it.png">
+<meta property="og:url" content="https://matteo-cucchiaro.github.io/progetti/server-mcp.html">
+<meta property="og:image" content="https://matteo-cucchiaro.github.io/images/anteprima-it.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -42,7 +42,7 @@
 <h2>Che cos’è MCP</h2><p>Il Model Context Protocol è uno standard aperto per collegare i modelli a dati e strumenti. Un connettore scritto una volta può servire più assistenti compatibili, senza un’integrazione diversa per ciascuno.</p>
 <h2>Come funziona</h2><ol class="flow"><li><strong>1. Richiesta</strong><span>L’utente chiede una sala per dodici persone</span></li><li><strong>2. Scelta dello strumento</strong><span>Il modello sceglie tra le operazioni pubblicate dal server</span></li><li><strong>3. Controllo</strong><span>Il server verifica nome, parametri e formato prima di toccare i dati</span></li><li><strong>4. Bozza</strong><span>L’operazione viene preparata, ma non eseguita</span></li><li><strong>5. Conferma</strong><span>Una persona approva fuori dalla conversazione con il modello</span></li></ol><h2>Un esempio</h2><p class="note">La demo su GitHub è un server MCP funzionante per un’applicazione inventata di prenotazione sale. Non riproduce sistemi aziendali.</p><div class="scroll"><table><caption>Che cosa può fare l’assistente</caption><thead><tr><th scope="col">Operazione</th><th scope="col">Accesso</th><th scope="col">Chi decide</th></tr></thead><tbody><tr><td>Cercare sale libere</td><td>Sola lettura</td><td>Assistente</td></tr><tr><td>Preparare una prenotazione</td><td>Crea una bozza</td><td>Assistente</td></tr><tr><td>Confermare</td><td>Scrittura</td><td>Persona</td></tr><tr><td>Altre operazioni</td><td>Non disponibili</td><td>Nessuno</td></tr></tbody></table></div><h2>Scelte tecniche</h2><ul><li><strong>Poche operazioni, ben descritte.</strong> Il modello non riceve accesso al database né può scrivere SQL.</li><li><strong>La conferma non è uno strumento.</strong> Il modello non può approvare da solo ciò che ha preparato.</li><li><strong>Registro delle chiamate.</strong> Strumento, parametri ed esito restano salvati, compresi i tentativi rifiutati.</li><li><strong>Regole nel server.</strong> Una doppia prenotazione è bloccata dal database, qualunque cosa chieda il modello.</li></ul>
 <h2>Limiti</h2><p>La demo funziona in locale per un solo utente. Un connettore condiviso richiede autenticazione, permessi per persona, gestione delle credenziali e protezione dalle istruzioni nascoste nei contenuti letti dal modello.</p>
-<p><a class="button" href="https://github.com/cucchi98/MatteoCucchiaro.github.io/tree/main/projects/server-mcp">Codice su GitHub</a></p>
+<p><a class="button" href="https://github.com/matteo-cucchiaro/matteo-cucchiaro.github.io/tree/main/projects/server-mcp">Codice su GitHub</a></p>
 <p class="next">Prossimo progetto: <a href="sql-agent.html">Un agente AI locale per interrogare SQL Server</a></p>
 </div></main>
 <footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli (UD)</span></div></footer>

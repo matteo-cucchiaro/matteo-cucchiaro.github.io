@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess tournament database | Matteo Cucchiaro</title>
 <meta name="description" content="Relational schema, procedures and triggers for registrations, rounds, results and tie-break standings.">
-<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/chess-database.html">
-<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/chess-database.html">
-<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/database-scacchi.html">
+<link rel="canonical" href="https://matteo-cucchiaro.github.io/en/projects/chess-database.html">
+<link rel="alternate" hreflang="en" href="https://matteo-cucchiaro.github.io/en/projects/chess-database.html">
+<link rel="alternate" hreflang="it" href="https://matteo-cucchiaro.github.io/progetti/database-scacchi.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chess tournament database | Matteo Cucchiaro">
 <meta property="og:description" content="Relational schema, procedures and triggers for registrations, rounds, results and tie-break standings.">
-<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/chess-database.html">
-<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-en.png">
+<meta property="og:url" content="https://matteo-cucchiaro.github.io/en/projects/chess-database.html">
+<meta property="og:image" content="https://matteo-cucchiaro.github.io/images/anteprima-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,7 +54,7 @@ BEGIN
     WHERE i.Result &lt;&gt; d.Result
        OR (d.Result IS NULL AND i.Result IS NOT NULL);
 END</code></pre><h2>What I would improve</h2><p>The insert procedure currently reports errors with a message. In an application I would use <code>THROW</code> and a transaction, so the caller gets an error it can handle and two simultaneous inserts cannot bypass the check.</p>
-<p><a class="button" href="https://github.com/cucchi98/chess-tournament-db">SQL code on GitHub</a></p>
+<p><a class="button" href="https://github.com/matteo-cucchiaro/chess-tournament-db">SQL code on GitHub</a></p>
 <p class="next">Next project: <a href="us-flights.html">US flight delays and cancellations</a></p>
 </div></main>
 <footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli, Italy</span></div></footer>

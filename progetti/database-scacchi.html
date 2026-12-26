@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Database per un torneo di scacchi | Matteo Cucchiaro</title>
 <meta name="description" content="Schema relazionale, procedure e trigger per gestire iscrizioni, turni, risultati e classifica con spareggio.">
-<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/database-scacchi.html">
-<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/database-scacchi.html">
-<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/chess-database.html">
+<link rel="canonical" href="https://matteo-cucchiaro.github.io/progetti/database-scacchi.html">
+<link rel="alternate" hreflang="it" href="https://matteo-cucchiaro.github.io/progetti/database-scacchi.html">
+<link rel="alternate" hreflang="en" href="https://matteo-cucchiaro.github.io/en/projects/chess-database.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Database per un torneo di scacchi | Matteo Cucchiaro">
 <meta property="og:description" content="Schema relazionale, procedure e trigger per gestire iscrizioni, turni, risultati e classifica con spareggio.">
-<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/database-scacchi.html">
-<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-it.png">
+<meta property="og:url" content="https://matteo-cucchiaro.github.io/progetti/database-scacchi.html">
+<meta property="og:image" content="https://matteo-cucchiaro.github.io/images/anteprima-it.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,7 +54,7 @@ BEGIN
     WHERE i.Result &lt;&gt; d.Result
        OR (d.Result IS NULL AND i.Result IS NOT NULL);
 END</code></pre><h2>Che cosa migliorerei</h2><p>La procedura di inserimento oggi segnala l’errore con un messaggio. In un’applicazione userei <code>THROW</code> e una transazione, così chi la richiama riceve un errore gestibile e due inserimenti contemporanei non possono aggirare il controllo.</p>
-<p><a class="button" href="https://github.com/cucchi98/chess-tournament-db">Codice SQL su GitHub</a></p>
+<p><a class="button" href="https://github.com/matteo-cucchiaro/chess-tournament-db">Codice SQL su GitHub</a></p>
 <p class="next">Prossimo progetto: <a href="voli-usa.html">Ritardi e cancellazioni dei voli USA</a></p>
 </div></main>
 <footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli (UD)</span></div></footer>

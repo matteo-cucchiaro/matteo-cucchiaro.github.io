@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAG ibrido: documenti e dati nella stessa risposta | Matteo Cucchiaro</title>
 <meta name="description" content="Un database vettoriale trova i testi pertinenti, uno relazionale fornisce i dati esatti. Il modello riceve entrambi, con le fonti.">
-<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/rag-ibrido.html">
-<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/rag-ibrido.html">
-<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/hybrid-rag.html">
+<link rel="canonical" href="https://matteo-cucchiaro.github.io/progetti/rag-ibrido.html">
+<link rel="alternate" hreflang="it" href="https://matteo-cucchiaro.github.io/progetti/rag-ibrido.html">
+<link rel="alternate" hreflang="en" href="https://matteo-cucchiaro.github.io/en/projects/hybrid-rag.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RAG ibrido: documenti e dati nella stessa risposta | Matteo Cucchiaro">
 <meta property="og:description" content="Un database vettoriale trova i testi pertinenti, uno relazionale fornisce i dati esatti. Il modello riceve entrambi, con le fonti.">
-<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/rag-ibrido.html">
-<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-it.png">
+<meta property="og:url" content="https://matteo-cucchiaro.github.io/progetti/rag-ibrido.html">
+<meta property="og:image" content="https://matteo-cucchiaro.github.io/images/anteprima-it.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 <h2>Il problema</h2><p>“Quali pompe hanno la manutenzione scaduta e che cosa devo fare?” contiene due domande. La prima richiede un elenco esatto, la seconda una procedura scritta. La ricerca vettoriale trova testi simili ma non sa filtrare con certezza una data; SQL filtra le date ma non interpreta un manuale.</p>
 <h2>Come funziona</h2><ol class="flow"><li><strong>1. Domanda</strong><span>Il sistema riconosce quali dati e quali documenti servono</span></li><li><strong>2. Database relazionale</strong><span>Una query con parametri restituisce codici, date e stati esatti</span></li><li><strong>3. Database vettoriale</strong><span>La ricerca per significato recupera i passaggi, filtrati con i dati già trovati</span></li><li><strong>4. Contesto</strong><span>Fatti e testi arrivano al modello separati, ognuno con la sua fonte</span></li><li><strong>5. Risposta</strong><span>Il modello collega le informazioni e cita da dove vengono</span></li></ol><h2>Un esempio</h2><p class="note">Risultato della demo su GitHub, con impianti e procedure inventati. La demo si ferma al contesto da passare al modello.</p><div class="scroll"><table><caption>Che cosa arriva al modello</caption><thead><tr><th scope="col">Origine</th><th scope="col">Informazione</th><th scope="col">Fonte</th></tr></thead><tbody><tr><td>SQL</td><td>P-01, Linea A, scadenza 15 settembre 2026</td><td>impianti</td></tr><tr><td>SQL</td><td>P-03, Linea C, scadenza 20 novembre 2026</td><td>impianti</td></tr><tr><td>Vettoriale</td><td>Fermare la macchina, controllare le guarnizioni e registrare l’esito prima del riavvio.</td><td>MAN-01</td></tr></tbody></table></div><h2>Scelte tecniche</h2><ul><li><strong>Ogni archivio fa il suo mestiere.</strong> Numeri, date e stati vengono sempre da SQL, mai dalla memoria del modello.</li><li><strong>I dati guidano la ricerca.</strong> Se la domanda riguarda una pompa, i manuali dei compressori sono esclusi prima del confronto.</li><li><strong>Soglia minima.</strong> Se nessun passaggio è abbastanza vicino, il sistema dichiara che l’informazione manca.</li><li><strong>Permessi a monte.</strong> I filtri di accesso vanno applicati durante la ricerca, non affidati alle istruzioni del modello.</li></ul>
 <h2>Limiti</h2><p>Due archivi vanno tenuti allineati: un documento aggiornato e un dato vecchio producono una risposta incoerente. La demo usa vettori semplificati per funzionare senza installazioni; un sistema reale richiede un modello di embedding e prove su domande vere.</p>
-<p><a class="button" href="https://github.com/cucchi98/MatteoCucchiaro.github.io/tree/main/projects/rag-ibrido">Codice su GitHub</a></p>
+<p><a class="button" href="https://github.com/matteo-cucchiaro/matteo-cucchiaro.github.io/tree/main/projects/rag-ibrido">Codice su GitHub</a></p>
 <p class="next">Prossimo progetto: <a href="server-mcp.html">Collegare l’AI agli applicativi con MCP</a></p>
 </div></main>
 <footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli (UD)</span></div></footer>

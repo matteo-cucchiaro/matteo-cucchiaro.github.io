@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Searching procedures with RAG | Matteo Cucchiaro</title>
 <meta name="description" content="Plain-language questions over a set of documents, with the source next to every answer.">
-<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/rag-anythingllm.html">
-<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/rag-anythingllm.html">
-<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/rag-anythingllm.html">
+<link rel="canonical" href="https://matteo-cucchiaro.github.io/en/projects/rag-anythingllm.html">
+<link rel="alternate" hreflang="en" href="https://matteo-cucchiaro.github.io/en/projects/rag-anythingllm.html">
+<link rel="alternate" hreflang="it" href="https://matteo-cucchiaro.github.io/progetti/rag-anythingllm.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Searching procedures with RAG | Matteo Cucchiaro">
 <meta property="og:description" content="Plain-language questions over a set of documents, with the source next to every answer.">
-<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/rag-anythingllm.html">
-<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-en.png">
+<meta property="og:url" content="https://matteo-cucchiaro.github.io/en/projects/rag-anythingllm.html">
+<meta property="og:image" content="https://matteo-cucchiaro.github.io/images/anteprima-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 <h2>The problem</h2><p>Answering an operational question can mean reading several procedures. An answer is only useful if you can see which document it comes from, and if the system admits when the information is missing.</p>
 <h2>What I did</h2><p>I used AnythingLLM to apply RAG, which searches the documents before generating an answer, to a collection of procedures.</p><ol class="flow"><li><strong>1. Preparation</strong><span>Documents with title, version and owner</span></li><li><strong>2. Indexing</strong><span>Text is split into passages and turned into vectors</span></li><li><strong>3. Retrieval</strong><span>The question finds the most relevant passages</span></li><li><strong>4. Answer</strong><span>The model uses only those passages and cites the source</span></li></ol><h2>An example</h2><p class="note">Illustrative example: procedures and answers are invented. No company documents are published.</p><div class="scroll"><table><caption>Three typical questions</caption><thead><tr><th scope="col">Question</th><th scope="col">Expected answer</th><th scope="col">Source</th></tr></thead><tbody><tr><td>How soon do I get a reply to a critical ticket?</td><td>Within 4 working hours. Resolution time depends on the diagnosis.</td><td>DOC-01</td></tr><tr><td>Who approves system access?</td><td>The system owner, at the request of the department head.</td><td>DOC-02</td></tr><tr><td>What is the IT manager’s salary?</td><td>The documents do not contain this information.</td><td>None</td></tr></tbody></table></div><h2>Technical choices</h2><ul><li><strong>One valid version per document.</strong> Superseded revisions leave the index, otherwise the system may cite old rules.</li><li><strong>No answer is better than an invented one.</strong> Unanswerable questions are part of testing, just like normal ones.</li><li><strong>Separate access.</strong> Each department can only search the documents it is allowed to see.</li></ul>
 <h2>How I evaluate it</h2><p>I check two things separately: whether the right passage was retrieved, and whether the answer is faithful to it. That shows whether to work on the search or on the model’s instructions.</p>
-<p><a class="button" href="https://github.com/cucchi98/MatteoCucchiaro.github.io/tree/main/projects/rag-anythingllm">Demo material on GitHub (Italian)</a></p>
+<p><a class="button" href="https://github.com/matteo-cucchiaro/matteo-cucchiaro.github.io/tree/main/projects/rag-anythingllm">Demo material on GitHub (Italian)</a></p>
 <p class="next">Next project: <a href="power-automate-tickets.html">Automated IT tickets with Power Automate</a></p>
 </div></main>
 <footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli, Italy</span></div></footer>

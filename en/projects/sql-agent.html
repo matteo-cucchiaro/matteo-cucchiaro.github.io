@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A local AI agent for querying SQL Server | Matteo Cucchiaro</title>
 <meta name="description" content="A plain-language question becomes a controlled database read, using a model that runs locally.">
-<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/sql-agent.html">
-<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/sql-agent.html">
-<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/sql-agent.html">
+<link rel="canonical" href="https://matteo-cucchiaro.github.io/en/projects/sql-agent.html">
+<link rel="alternate" hreflang="en" href="https://matteo-cucchiaro.github.io/en/projects/sql-agent.html">
+<link rel="alternate" hreflang="it" href="https://matteo-cucchiaro.github.io/progetti/sql-agent.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A local AI agent for querying SQL Server | Matteo Cucchiaro">
 <meta property="og:description" content="A plain-language question becomes a controlled database read, using a model that runs locally.">
-<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/sql-agent.html">
-<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-en.png">
+<meta property="og:url" content="https://matteo-cucchiaro.github.io/en/projects/sql-agent.html">
+<meta property="og:image" content="https://matteo-cucchiaro.github.io/images/anteprima-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +45,7 @@ WHERE OrderDate &gt;= @start AND OrderDate &lt; @end
 GROUP BY Region
 ORDER BY TotalAmount DESC, Region;</code></pre><div class="scroll"><table><caption>Result, from 1 January to 1 February 2026 (excluded)</caption><thead><tr><th scope="col">Region</th><th scope="col">Order value</th></tr></thead><tbody><tr><td>Nord (North)</td><td>€1,200</td></tr><tr><td>Sud (South)</td><td>€800</td></tr></tbody></table></div><h2>Technical choices</h2><ul><li><strong>Read-only enforced by the database.</strong> The ban on changes sits in the SQL user’s permissions, not in the model’s instructions.</li><li><strong>Narrow tools.</strong> A function with precise parameters beats a free-form query: fewer errors, easier to check.</li><li><strong>The query comes with the answer.</strong> Period, unit and SQL always accompany the figure.</li><li><strong>Ambiguous questions.</strong> “How are sales going?” calls for clarification, not a guessed query.</li></ul>
 <h2>Limits</h2><p>A local model keeps processing on your own machine, but it needs adequate resources and can get parameters wrong. Results should always be compared with reference queries.</p>
-<p><a class="button" href="https://github.com/cucchi98/MatteoCucchiaro.github.io/tree/main/projects/sql-agent">Demo material on GitHub (Italian)</a></p>
+<p><a class="button" href="https://github.com/matteo-cucchiaro/matteo-cucchiaro.github.io/tree/main/projects/sql-agent">Demo material on GitHub (Italian)</a></p>
 <p class="next">Next project: <a href="rag-anythingllm.html">Searching procedures with RAG</a></p>
 </div></main>
 <footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli, Italy</span></div></footer>

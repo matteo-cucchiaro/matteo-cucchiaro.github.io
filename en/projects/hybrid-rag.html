@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hybrid RAG: documents and data in one answer | Matteo Cucchiaro</title>
 <meta name="description" content="A vector database finds the relevant text, a relational one supplies exact data. The model gets both, with sources.">
-<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/hybrid-rag.html">
-<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/hybrid-rag.html">
-<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/rag-ibrido.html">
+<link rel="canonical" href="https://matteo-cucchiaro.github.io/en/projects/hybrid-rag.html">
+<link rel="alternate" hreflang="en" href="https://matteo-cucchiaro.github.io/en/projects/hybrid-rag.html">
+<link rel="alternate" hreflang="it" href="https://matteo-cucchiaro.github.io/progetti/rag-ibrido.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hybrid RAG: documents and data in one answer | Matteo Cucchiaro">
 <meta property="og:description" content="A vector database finds the relevant text, a relational one supplies exact data. The model gets both, with sources.">
-<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/hybrid-rag.html">
-<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-en.png">
+<meta property="og:url" content="https://matteo-cucchiaro.github.io/en/projects/hybrid-rag.html">
+<meta property="og:image" content="https://matteo-cucchiaro.github.io/images/anteprima-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 <h2>The problem</h2><p>“Which pumps are overdue for maintenance, and what should I do?” is two questions. The first needs an exact list, the second a written procedure. Vector search finds similar text but cannot reliably filter by date; SQL filters dates but cannot interpret a manual.</p>
 <h2>How it works</h2><ol class="flow"><li><strong>1. Question</strong><span>The system works out which data and documents are needed</span></li><li><strong>2. Relational database</strong><span>A parameterised query returns exact codes, dates and statuses</span></li><li><strong>3. Vector database</strong><span>Search by meaning retrieves passages, filtered using the data already found</span></li><li><strong>4. Context</strong><span>Facts and text reach the model separately, each with its source</span></li><li><strong>5. Answer</strong><span>The model connects the information and cites where it came from</span></li></ol><h2>An example</h2><p class="note">Output of the GitHub demo, translated, with invented equipment and procedures. The demo stops at the context passed to the model.</p><div class="scroll"><table><caption>What the model receives</caption><thead><tr><th scope="col">Origin</th><th scope="col">Information</th><th scope="col">Source</th></tr></thead><tbody><tr><td>SQL</td><td>P-01, Line A, due 15 September 2026</td><td>equipment</td></tr><tr><td>SQL</td><td>P-03, Line C, due 20 November 2026</td><td>equipment</td></tr><tr><td>Vector</td><td>Stop the machine, check the seals and record the outcome before restarting.</td><td>MAN-01</td></tr></tbody></table></div><h2>Technical choices</h2><ul><li><strong>Each store does its own job.</strong> Numbers, dates and statuses always come from SQL, never from the model’s memory.</li><li><strong>Data guides the search.</strong> If the question is about a pump, compressor manuals are excluded before the comparison.</li><li><strong>Minimum threshold.</strong> If no passage is close enough, the system says the information is missing.</li><li><strong>Permissions come first.</strong> Access filters belong in the search itself, not in the model’s instructions.</li></ul>
 <h2>Limits</h2><p>Two stores have to stay in step: an updated document and stale data produce an inconsistent answer. The demo uses simplified vectors so it runs without installing anything; a real system needs an embedding model and testing on real questions.</p>
-<p><a class="button" href="https://github.com/cucchi98/MatteoCucchiaro.github.io/tree/main/projects/rag-ibrido">Code on GitHub (Italian)</a></p>
+<p><a class="button" href="https://github.com/matteo-cucchiaro/matteo-cucchiaro.github.io/tree/main/projects/rag-ibrido">Code on GitHub (Italian)</a></p>
 <p class="next">Next project: <a href="mcp-server.html">Connecting AI to applications with MCP</a></p>
 </div></main>
 <footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli, Italy</span></div></footer>

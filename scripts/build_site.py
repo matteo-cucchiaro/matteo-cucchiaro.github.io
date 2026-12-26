@@ -9,12 +9,12 @@ from pathlib import Path
 import art
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://cucchi98.github.io/MatteoCucchiaro.github.io/'
+BASE = 'https://matteo-cucchiaro.github.io/'
 EMAIL = 'matteocucchiaro1998@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/matteo-cucchiaro-416586285/'
-GITHUB = 'https://github.com/cucchi98'
+GITHUB = 'https://github.com/matteo-cucchiaro'
 CHESS = GITHUB + '/chess-tournament-db'
-KITS = GITHUB + '/MatteoCucchiaro.github.io/tree/main/projects/'
+KITS = GITHUB + '/matteo-cucchiaro.github.io/tree/main/projects/'
 
 UI = {
     'it': dict(skip='Vai al contenuto', projects='Progetti AI', data='Dati', approach='Approccio', skills='Competenze', about='Profilo', contact='Contatti',
