@@ -363,7 +363,7 @@ def home(lang):
         cards.append(f'<a class="card" href="{url}">{draw(lang, CANCELLED)}<div class="card-text"><h3>{c["title"]}</h3><p>{c["card"]}</p>'
                      f'{tools(case, lang)}<span class="more">{ui["read"]}</span></div></a>\n')
     facts = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in t['facts'])
-    approach = ''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in t['ai'])
+    approach = ''.join(f'<div class="tile"><h3>{a}</h3><p>{b}</p></div>' for a, b in t['ai'])
     skills = ''.join(f'<div><h3>{a}</h3><ul>' + ''.join(f'<li>{x[0].upper() + x[1:]}</li>' for x in b.split(', ')) + '</ul></div>' for a, b in t['skills'])
     about = ''
     for heading, items in t['about']:
@@ -377,15 +377,16 @@ def home(lang):
 <section class="section" id="progetti"><div class="wrap"><h2>{ui['projects']}</h2><p class="section-intro">{t['projects_intro']}</p>
 <div class="projects ai">
 {''.join(cards[:4])}</div></div></section>
-<section class="section approach dark" id="approccio"><div class="wrap"><h2>{t['ai_title']}</h2><p class="section-intro">{t['ai_intro']}</p><div class="skills">{approach}</div></div></section>
+<section class="section approach dark" id="approccio"><div class="wrap split"><div><h2>{t['ai_title']}</h2><p class="section-intro">{t['ai_intro']}</p></div><div class="tiles">{approach}</div></div></section>
 <section class="section" id="dati"><div class="wrap"><h2>{t['data_title']}</h2><p class="section-intro">{t['data_intro']}</p>
 <div class="projects data">
 {''.join(cards[4:])}</div></div></section>
 <section class="section ice" id="competenze"><div class="wrap"><h2>{ui['skills']}</h2><div class="skills">{skills}</div></div></section>
 <section class="section" id="profilo"><div class="wrap"><h2>{ui['about']}</h2><div class="about">{about}</div></div></section>
 <section class="section aqua" id="altri-progetti"><div class="wrap"><h2>{t['others_title']}</h2><ul class="others">{others}</ul></div></section>
-<section class="contact dark" id="contatti"><div class="wrap"><h2>{t['contact_title']}</h2><p class="section-intro">{t['contact']}</p>
-<div class="actions"><a class="button primary" href="mailto:{EMAIL}">{t['mail']}</a><a class="button" href="{LINKEDIN}">LinkedIn</a><a class="button" href="{GITHUB}">GitHub</a></div></div></section>
+<section class="contact dark" id="contatti"><div class="wrap split"><div><h2>{t['contact_title']}</h2><p class="section-intro">{t['contact']}</p>
+<div class="actions"><a class="button primary" href="mailto:{EMAIL}">{t['mail']}</a><a class="button" href="{LINKEDIN}">LinkedIn</a><a class="button" href="{GITHUB}">GitHub</a></div></div>
+{art.closing()}</div></section>
 </main>'''
     return shell(lang, None, t['title'], t['desc'], content)
 
