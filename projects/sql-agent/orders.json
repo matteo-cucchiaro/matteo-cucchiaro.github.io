@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "currency": "EUR",
+  "orders": [
+    {
+      "id": 1,
+      "date": "2026-01-10",
+      "region": "Nord",
+      "amount": 1200
+    },
+    {
+      "id": 2,
+      "date": "2026-01-20",
+      "region": "Sud",
+      "amount": 800
+    },
+    {
+      "id": 3,
+      "date": "2026-02-05",
+      "region": "Nord",
+      "amount": 1500
+    },
+    {
+      "id": 4,
+      "date": "2026-02-17",
+      "region": "Sud",
+      "amount": 900
+    }
+  ]
+}

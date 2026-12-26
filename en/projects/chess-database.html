@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess tournament database | Matteo Cucchiaro</title>
+<meta name="description" content="Relational schema, procedures and triggers for registrations, rounds, results and tie-break standings.">
+<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/chess-database.html">
+<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/chess-database.html">
+<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/database-scacchi.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chess tournament database | Matteo Cucchiaro">
+<meta property="og:description" content="Relational schema, procedures and triggers for registrations, rounds, results and tie-break standings.">
+<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/chess-database.html">
+<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header dark"><div class="wrap">
+<a class="site-name" href="../../en/index.html">Matteo Cucchiaro</a>
+<nav aria-label="Main navigation">
+<a href="../../en/index.html#progetti">AI projects</a>
+<a href="../../en/index.html#approccio">Approach</a>
+<a href="../../en/index.html#dati">Data</a>
+<a href="../../en/index.html#competenze">Skills</a>
+<a href="../../en/index.html#profilo">Background</a>
+<a href="../../en/index.html#contatti">Contact</a>
+<a href="../../progetti/database-scacchi.html" lang="it" hreflang="it">Italiano</a>
+</nav>
+</div></header>
+<main id="main">
+<div class="case-top dark"><div class="wrap"><div><p class="crumb"><a href="../index.html#progetti">All projects</a></p>
+<h1>Chess tournament database</h1><p class="lead">A SQL Server database covering an arbiter’s work: registrations, pairings, results and final standings.</p><ul class="tools"><li>SQL Server</li><li>T-SQL</li></ul></div>
+<svg class="art " viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-40" y="-10" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="50" y="-10" width="90" height="90" rx="0" fill="#00463c" /><rect x="140" y="-10" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="230" y="-10" width="90" height="90" rx="0" fill="#00463c" /><rect x="320" y="-10" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="410" y="-10" width="90" height="90" rx="0" fill="#00463c" /><rect x="500" y="-10" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="590" y="-10" width="90" height="90" rx="0" fill="#00463c" /><rect x="-40" y="80" width="90" height="90" rx="0" fill="#00463c" /><rect x="50" y="80" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="140" y="80" width="90" height="90" rx="0" fill="#00463c" /><rect x="230" y="80" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="320" y="80" width="90" height="90" rx="0" fill="#00463c" /><rect x="410" y="80" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="500" y="80" width="90" height="90" rx="0" fill="#00463c" /><rect x="590" y="80" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="-40" y="170" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="50" y="170" width="90" height="90" rx="0" fill="#00463c" /><rect x="140" y="170" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="230" y="170" width="90" height="90" rx="0" fill="#00463c" /><rect x="320" y="170" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="410" y="170" width="90" height="90" rx="0" fill="#00463c" /><rect x="500" y="170" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="590" y="170" width="90" height="90" rx="0" fill="#00463c" /><rect x="-40" y="260" width="90" height="90" rx="0" fill="#00463c" /><rect x="50" y="260" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="140" y="260" width="90" height="90" rx="0" fill="#00463c" /><rect x="230" y="260" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="320" y="260" width="90" height="90" rx="0" fill="#00463c" /><rect x="410" y="260" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="500" y="260" width="90" height="90" rx="0" fill="#00463c" /><rect x="590" y="260" width="90" height="90" rx="0" fill="#e6f5c8" /><g transform="translate(66 226)"><path d="M8 0H88L150 26H70Z" fill="#00332c" opacity=".35"/><path d="M0 0H88V-16H76Q58-46 57-78H66V-92H56A29 29 0 1 0 32-92H22V-78H31Q30-46 12-16H0Z" fill="#fff" stroke="#00332c" stroke-width="4" stroke-linejoin="round"/><path d="M50-14H74Q56-46 55-76H48Q48-44 50-14Z" fill="#bfe3dc"/></g><g transform="translate(256 282)"><path d="M10 0H120L200 34H92Z" fill="#00332c" opacity=".35"/><path d="M0 0H120V-22H104L94-128H108V-184H84V-164H72V-184H48V-164H36V-184H12V-128H26L16-22H0Z" fill="#ff6f59" stroke="#00332c" stroke-width="4" stroke-linejoin="round"/><path d="M72-24H102L92-126H72Z" fill="#c94733"/></g><g transform="translate(470 214)"><path d="M8 0H88L150 26H70Z" fill="#00332c" opacity=".35"/><path d="M0 0H88V-16H76Q58-46 57-78H66V-92H56A29 29 0 1 0 32-92H22V-78H31Q30-46 12-16H0Z" fill="#fff" stroke="#00332c" stroke-width="4" stroke-linejoin="round"/><path d="M50-14H74Q56-46 55-76H48Q48-44 50-14Z" fill="#bfe3dc"/></g></svg></div></div>
+<div class="case">
+<h2>The problem</h2><p>Tournament results are entered in a hurry, and mistakes show up in the standings. The database has to prevent inconsistent data and compute points and tie-breaks the same way every time.</p>
+<h2>The structure</h2><figure><img src="../../images/torneo_scacchi.png" width="1410" height="1095" alt="Database schema with the Tournaments, Registrations, Players and Matches tables"><figcaption>Four tables: tournaments, registrations, players and matches.</figcaption></figure>
+<h2>What I did</h2><ul><li><strong>Constraints.</strong> A player cannot face themselves, and a result can only be 1, 0.5 or 0.</li><li><strong>Checked inserts.</strong> A procedure blocks a match if either player is already playing in that round.</li><li><strong>Standings with Buchholz tie-break.</strong> When points are equal, the sum of the opponents’ points decides, computed by a dedicated function.</li><li><strong>Correction history.</strong> A trigger records the old and new result whenever a match is edited.</li></ul>
+<h2>Code sample</h2><p>The trigger writes to the log only when the result has really changed.</p><pre><code>CREATE TRIGGER trg_Storico_Risultati ON Matches AFTER UPDATE AS
+BEGIN
+    INSERT INTO Log_Modifiche_Risultati
+        (Tournament_ID, Round_Number, Board_Number, Vecchio_Risultato, Nuovo_Risultato)
+    SELECT i.Tournament_ID, i.Round_Number, i.Board_Number, d.Result, i.Result
+    FROM inserted AS i
+    JOIN deleted AS d
+      ON i.Tournament_ID = d.Tournament_ID
+     AND i.Round_Number = d.Round_Number
+     AND i.Board_Number = d.Board_Number
+    WHERE i.Result &lt;&gt; d.Result
+       OR (d.Result IS NULL AND i.Result IS NOT NULL);
+END</code></pre><h2>What I would improve</h2><p>The insert procedure currently reports errors with a message. In an application I would use <code>THROW</code> and a transaction, so the caller gets an error it can handle and two simultaneous inserts cannot bypass the check.</p>
+<p><a class="button" href="https://github.com/cucchi98/chess-tournament-db">SQL code on GitHub</a></p>
+<p class="next">Next project: <a href="us-flights.html">US flight delays and cancellations</a></p>
+</div></main>
+<footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli, Italy</span></div></footer>
+</body>
+</html>

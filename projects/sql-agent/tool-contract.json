@@ -1,0 +1,33 @@
+{
+  "name": "summarize_orders",
+  "description": "Contratto dimostrativo proposto: riepiloga importi ordini per area su una vista autorizzata. Non è un server MCP eseguibile.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "start": {
+        "type": "string",
+        "format": "date",
+        "description": "Data inclusa, ISO YYYY-MM-DD"
+      },
+      "end": {
+        "type": "string",
+        "format": "date",
+        "description": "Data esclusa, ISO YYYY-MM-DD"
+      }
+    },
+    "required": [
+      "start",
+      "end"
+    ],
+    "additionalProperties": false
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+  },
+  "_implementationNotes": [
+    "Il server deve validare date reali, start < end e intervallo massimo.",
+    "Le annotazioni sono indicazioni, non autorizzazioni.",
+    "Binding parametri, permessi effettivi, timeout e limite righe devono essere applicati lato server."
+  ]
+}

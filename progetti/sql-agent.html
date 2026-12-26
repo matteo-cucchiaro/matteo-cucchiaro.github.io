@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un agente AI locale per interrogare SQL Server | Matteo Cucchiaro</title>
+<meta name="description" content="Una domanda in italiano diventa una lettura controllata del database, con un modello che gira in locale.">
+<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/sql-agent.html">
+<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/sql-agent.html">
+<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/sql-agent.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un agente AI locale per interrogare SQL Server | Matteo Cucchiaro">
+<meta property="og:description" content="Una domanda in italiano diventa una lettura controllata del database, con un modello che gira in locale.">
+<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/sql-agent.html">
+<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header dark"><div class="wrap">
+<a class="site-name" href="../index.html">Matteo Cucchiaro</a>
+<nav aria-label="Navigazione principale">
+<a href="../index.html#progetti">Progetti AI</a>
+<a href="../index.html#approccio">Approccio</a>
+<a href="../index.html#dati">Dati</a>
+<a href="../index.html#competenze">Competenze</a>
+<a href="../index.html#profilo">Profilo</a>
+<a href="../index.html#contatti">Contatti</a>
+<a href="../en/projects/sql-agent.html" lang="en" hreflang="en">English</a>
+</nav>
+</div></header>
+<main id="main">
+<div class="case-top dark"><div class="wrap"><div><p class="crumb"><a href="../index.html#progetti">Tutti i progetti</a></p>
+<h1>Un agente AI locale per interrogare SQL Server</h1><p class="lead">Ho collegato un modello linguistico locale a SQL Server, in modo che possa leggere i dati attraverso strumenti definiti.</p><ul class="tools"><li>SQL Server</li><li>Qwen Code</li><li>Ollama</li><li>MCP</li></ul></div>
+<svg class="art " viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="0" y="0" width="640" height="340" rx="0" fill="#00463c" /><rect x="400" y="0" width="240" height="340" rx="0" fill="#0b6153" /><path d="M66 40H392a18 18 0 0 1 18 18V96a18 18 0 0 1-18 18H112L78 142V114H66A18 18 0 0 1 48 96V58A18 18 0 0 1 66 40Z" fill="#e6f5c8"/><text x="74" y="86" font-size="23" font-weight="600" fill="#00332c" text-anchor="start">Ordini per area a gennaio?</text><rect x="174" y="172" width="430" height="140" rx="10" fill="#00332c" /><rect x="162" y="160" width="430" height="140" rx="10" fill="#fff" /><text x="188" y="212" font-size="22" font-weight="600" fill="#00332c" text-anchor="start">Nord</text><rect x="262" y="192" width="192" height="28" rx="4" fill="#ff6f59" /><text x="568" y="213" font-size="22" font-weight="700" fill="#00332c" text-anchor="end">1.200 €</text><rect x="188" y="230" width="380" height="2" rx="0" fill="#bfe3dc" /><text x="188" y="268" font-size="22" font-weight="600" fill="#00332c" text-anchor="start">Sud</text><rect x="262" y="248" width="128" height="28" rx="4" fill="#00463c" /><text x="568" y="269" font-size="22" font-weight="700" fill="#00332c" text-anchor="end">800 €</text></svg></div></div>
+<div class="case">
+<h2>Il problema</h2><p>Chi ha bisogno di un dato spesso deve aspettare che qualcuno scriva la query. Un modello linguistico può accorciare il percorso, a patto che il risultato si possa controllare e che il modello non possa modificare nulla.</p>
+<h2>Che cosa ho fatto</h2><p>Ho realizzato il collegamento tra Qwen Code, che gestisce la conversazione e gli strumenti, un modello eseguito in locale con Ollama e SQL Server, raggiunto tramite un server MCP.</p><ol class="flow"><li><strong>Qwen Code</strong><span>Riceve la domanda e gestisce le chiamate agli strumenti</span></li><li><strong>Ollama</strong><span>Esegue il modello sul computer locale</span></li><li><strong>Server MCP</strong><span>Espone al modello solo le operazioni previste</span></li><li><strong>SQL Server</strong><span>Applica i permessi ed esegue la query</span></li></ol><h2>Un esempio</h2><p class="note">Esempio illustrativo con quattro ordini inventati. Gli stessi dati sono nel materiale su GitHub.</p><p><strong>Domanda:</strong> qual è il valore degli ordini per area a gennaio 2026?</p><pre><code>SELECT TOP (20) Region, SUM(Amount) AS TotalAmount
+FROM portfolio_demo.Orders
+WHERE OrderDate &gt;= @start AND OrderDate &lt; @end
+GROUP BY Region
+ORDER BY TotalAmount DESC, Region;</code></pre><div class="scroll"><table><caption>Risultato, periodo dal 1° gennaio al 1° febbraio 2026 escluso</caption><thead><tr><th scope="col">Area</th><th scope="col">Valore ordini</th></tr></thead><tbody><tr><td>Nord</td><td>1.200 €</td></tr><tr><td>Sud</td><td>800 €</td></tr></tbody></table></div><h2>Scelte tecniche</h2><ul><li><strong>Sola lettura garantita dal database.</strong> Il divieto di modificare i dati sta nei permessi dell’utente SQL, non nelle istruzioni al modello.</li><li><strong>Strumenti delimitati.</strong> Meglio una funzione con parametri precisi che una query libera: riduce gli errori e si controlla facilmente.</li><li><strong>Risposta con la query.</strong> Periodo, unità di misura e SQL accompagnano sempre il numero.</li><li><strong>Domande ambigue.</strong> “Come vanno le vendite?” richiede una precisazione, non una query a caso.</li></ul>
+<h2>Limiti</h2><p>Un modello locale tiene l’elaborazione sul proprio computer, ma richiede risorse adeguate e può sbagliare parametri. Per questo il risultato va sempre confrontato con query di riferimento.</p>
+<p><a class="button" href="https://github.com/cucchi98/MatteoCucchiaro.github.io/tree/main/projects/sql-agent">Materiale dimostrativo su GitHub</a></p>
+<p class="next">Prossimo progetto: <a href="rag-anythingllm.html">Consultare procedure con il RAG</a></p>
+</div></main>
+<footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli (UD)</span></div></footer>
+</body>
+</html>

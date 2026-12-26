@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database per un torneo di scacchi | Matteo Cucchiaro</title>
+<meta name="description" content="Schema relazionale, procedure e trigger per gestire iscrizioni, turni, risultati e classifica con spareggio.">
+<link rel="canonical" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/database-scacchi.html">
+<link rel="alternate" hreflang="it" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/database-scacchi.html">
+<link rel="alternate" hreflang="en" href="https://cucchi98.github.io/MatteoCucchiaro.github.io/en/projects/chess-database.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Database per un torneo di scacchi | Matteo Cucchiaro">
+<meta property="og:description" content="Schema relazionale, procedure e trigger per gestire iscrizioni, turni, risultati e classifica con spareggio.">
+<meta property="og:url" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/progetti/database-scacchi.html">
+<meta property="og:image" content="https://cucchi98.github.io/MatteoCucchiaro.github.io/images/anteprima-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header dark"><div class="wrap">
+<a class="site-name" href="../index.html">Matteo Cucchiaro</a>
+<nav aria-label="Navigazione principale">
+<a href="../index.html#progetti">Progetti AI</a>
+<a href="../index.html#approccio">Approccio</a>
+<a href="../index.html#dati">Dati</a>
+<a href="../index.html#competenze">Competenze</a>
+<a href="../index.html#profilo">Profilo</a>
+<a href="../index.html#contatti">Contatti</a>
+<a href="../en/projects/chess-database.html" lang="en" hreflang="en">English</a>
+</nav>
+</div></header>
+<main id="main">
+<div class="case-top dark"><div class="wrap"><div><p class="crumb"><a href="../index.html#progetti">Tutti i progetti</a></p>
+<h1>Database per un torneo di scacchi</h1><p class="lead">Un database SQL Server che copre il lavoro di un arbitro: iscrizioni, abbinamenti, risultati e classifica finale.</p><ul class="tools"><li>SQL Server</li><li>T-SQL</li></ul></div>
+<svg class="art " viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-40" y="-10" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="50" y="-10" width="90" height="90" rx="0" fill="#00463c" /><rect x="140" y="-10" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="230" y="-10" width="90" height="90" rx="0" fill="#00463c" /><rect x="320" y="-10" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="410" y="-10" width="90" height="90" rx="0" fill="#00463c" /><rect x="500" y="-10" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="590" y="-10" width="90" height="90" rx="0" fill="#00463c" /><rect x="-40" y="80" width="90" height="90" rx="0" fill="#00463c" /><rect x="50" y="80" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="140" y="80" width="90" height="90" rx="0" fill="#00463c" /><rect x="230" y="80" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="320" y="80" width="90" height="90" rx="0" fill="#00463c" /><rect x="410" y="80" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="500" y="80" width="90" height="90" rx="0" fill="#00463c" /><rect x="590" y="80" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="-40" y="170" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="50" y="170" width="90" height="90" rx="0" fill="#00463c" /><rect x="140" y="170" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="230" y="170" width="90" height="90" rx="0" fill="#00463c" /><rect x="320" y="170" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="410" y="170" width="90" height="90" rx="0" fill="#00463c" /><rect x="500" y="170" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="590" y="170" width="90" height="90" rx="0" fill="#00463c" /><rect x="-40" y="260" width="90" height="90" rx="0" fill="#00463c" /><rect x="50" y="260" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="140" y="260" width="90" height="90" rx="0" fill="#00463c" /><rect x="230" y="260" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="320" y="260" width="90" height="90" rx="0" fill="#00463c" /><rect x="410" y="260" width="90" height="90" rx="0" fill="#e6f5c8" /><rect x="500" y="260" width="90" height="90" rx="0" fill="#00463c" /><rect x="590" y="260" width="90" height="90" rx="0" fill="#e6f5c8" /><g transform="translate(66 226)"><path d="M8 0H88L150 26H70Z" fill="#00332c" opacity=".35"/><path d="M0 0H88V-16H76Q58-46 57-78H66V-92H56A29 29 0 1 0 32-92H22V-78H31Q30-46 12-16H0Z" fill="#fff" stroke="#00332c" stroke-width="4" stroke-linejoin="round"/><path d="M50-14H74Q56-46 55-76H48Q48-44 50-14Z" fill="#bfe3dc"/></g><g transform="translate(256 282)"><path d="M10 0H120L200 34H92Z" fill="#00332c" opacity=".35"/><path d="M0 0H120V-22H104L94-128H108V-184H84V-164H72V-184H48V-164H36V-184H12V-128H26L16-22H0Z" fill="#ff6f59" stroke="#00332c" stroke-width="4" stroke-linejoin="round"/><path d="M72-24H102L92-126H72Z" fill="#c94733"/></g><g transform="translate(470 214)"><path d="M8 0H88L150 26H70Z" fill="#00332c" opacity=".35"/><path d="M0 0H88V-16H76Q58-46 57-78H66V-92H56A29 29 0 1 0 32-92H22V-78H31Q30-46 12-16H0Z" fill="#fff" stroke="#00332c" stroke-width="4" stroke-linejoin="round"/><path d="M50-14H74Q56-46 55-76H48Q48-44 50-14Z" fill="#bfe3dc"/></g></svg></div></div>
+<div class="case">
+<h2>Il problema</h2><p>In un torneo i risultati si inseriscono in fretta e gli errori si pagano nella classifica. Il database deve impedire dati incoerenti e calcolare punti e spareggi sempre allo stesso modo.</p>
+<h2>La struttura</h2><figure><img src="../images/torneo_scacchi.png" width="1410" height="1095" alt="Schema del database con le tabelle Tournaments, Registrations, Players e Matches"><figcaption>Quattro tabelle: tornei, iscrizioni, giocatori e partite.</figcaption></figure>
+<h2>Che cosa ho fatto</h2><ul><li><strong>Vincoli.</strong> Un giocatore non può affrontare se stesso e il risultato può valere solo 1, 0,5 o 0.</li><li><strong>Inserimento controllato.</strong> Una procedura blocca la partita se uno dei due giocatori è già impegnato in quel turno.</li><li><strong>Classifica con spareggio Buchholz.</strong> A parità di punti conta la somma dei punti degli avversari incontrati, calcolata da una funzione dedicata.</li><li><strong>Storico delle correzioni.</strong> Un trigger registra il vecchio e il nuovo risultato ogni volta che una partita viene modificata.</li></ul>
+<h2>Un esempio di codice</h2><p>Il trigger scrive nel registro solo quando il risultato cambia davvero.</p><pre><code>CREATE TRIGGER trg_Storico_Risultati ON Matches AFTER UPDATE AS
+BEGIN
+    INSERT INTO Log_Modifiche_Risultati
+        (Tournament_ID, Round_Number, Board_Number, Vecchio_Risultato, Nuovo_Risultato)
+    SELECT i.Tournament_ID, i.Round_Number, i.Board_Number, d.Result, i.Result
+    FROM inserted AS i
+    JOIN deleted AS d
+      ON i.Tournament_ID = d.Tournament_ID
+     AND i.Round_Number = d.Round_Number
+     AND i.Board_Number = d.Board_Number
+    WHERE i.Result &lt;&gt; d.Result
+       OR (d.Result IS NULL AND i.Result IS NOT NULL);
+END</code></pre><h2>Che cosa migliorerei</h2><p>La procedura di inserimento oggi segnala l’errore con un messaggio. In un’applicazione userei <code>THROW</code> e una transazione, così chi la richiama riceve un errore gestibile e due inserimenti contemporanei non possono aggirare il controllo.</p>
+<p><a class="button" href="https://github.com/cucchi98/chess-tournament-db">Codice SQL su GitHub</a></p>
+<p class="next">Prossimo progetto: <a href="voli-usa.html">Ritardi e cancellazioni dei voli USA</a></p>
+</div></main>
+<footer class="site-footer"><div class="wrap"><span>Matteo Cucchiaro</span><span>IT Business Analyst · Gemona del Friuli (UD)</span></div></footer>
+</body>
+</html>
